@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz Natal, Dayse — um presente de Guilhermo</title>
+  <meta name="description" content="Uma pequena surpresa de Natal para a Dayse: uma carta, doze presentes e uma árvore cheia de luzes. De Guilhermo, com amor.">
+  <meta name="theme-color" content="#15262A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Feliz Natal, Dayse">
+  <meta property="og:description" content="Preparei uma pequena surpresa de Natal para você, Dayse. De Guilhermo, com amor.">
+  <meta property="og:image" content="https://guilherme157rdf.github.io/natal-dayse/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/manrope-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/great-vibes-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/natal.css">
+</head>
+<body class="locked">
+
+<a class="skip-link" href="#carta">Pular para a carta</a>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<button id="soundBtn" class="sound-btn" type="button" aria-pressed="false" aria-label="Ligar som da caixinha de música" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#ic-sound-off" id="soundIconUse"></use></svg>
+</button>
+
+<!-- Sprites SVG originais -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="15" r="3"/></symbol>
+    <symbol id="ic-flower" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><circle cx="7" cy="10.5" r="3.2"/><circle cx="17" cy="10.5" r="3.2"/><circle cx="9" cy="14.5" r="3.2"/><circle cx="15" cy="14.5" r="3.2"/><path d="M12 17.5V21"/></symbol>
+    <symbol id="ic-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7.5 10.5v3M6 12h3"/><path d="M15.5 10.8h.01M18 13h.01"/></symbol>
+    <symbol id="ic-choco" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+    <symbol id="ic-hotdog" viewBox="0 0 24 24"><path d="M3 10c2 6 16 6 18 0"/><path d="M5 14.5c3 4 11 4 14 0"/><path d="M7 8.5c1.5-1.6 3 1.6 5 0s3.5 1.6 5 0"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="ic-mirror" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M12 16v4"/><path d="M8.5 21h7"/></symbol>
+    <symbol id="ic-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="4" ry="3.2"/><circle cx="5.5" cy="11" r="1.7"/><circle cx="9.3" cy="7.8" r="1.7"/><circle cx="14.7" cy="7.8" r="1.7"/><circle cx="18.5" cy="11" r="1.7"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="ic-gavel" viewBox="0 0 24 24"><rect x="10.5" y="3" width="8" height="4" rx="1" transform="rotate(45 14.5 5)"/><path d="M12.5 8.5 5 16"/><path d="M3 21h9"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="ic-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M3 7h18v3H3z"/><circle cx="9" cy="5" r="2.2"/><circle cx="15" cy="5" r="2.2"/></symbol>
+    <symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="ic-sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="ic-sound-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- 1 · ABERTURA -->
+<header id="gate" class="gate" aria-label="Abertura do presente">
+  <svg class="gate-garland" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 8 Q200 78 400 30 T810 6" fill="none" stroke="#D6A243" stroke-width="2.5"/>
+    <g class="bulbs">
+      <circle cx="60" cy="26" r="6" style="--i:0"/><circle cx="130" cy="42" r="6" style="--i:1"/>
+      <circle cx="205" cy="50" r="6" style="--i:2"/><circle cx="280" cy="50" r="6" style="--i:3"/>
+      <circle cx="355" cy="44" r="6" style="--i:4"/><circle cx="430" cy="38" r="6" style="--i:5"/>
+      <circle cx="505" cy="36" r="6" style="--i:6"/><circle cx="580" cy="38" r="6" style="--i:7"/>
+      <circle cx="655" cy="34" r="6" style="--i:8"/><circle cx="730" cy="24" r="6" style="--i:9"/>
+    </g>
+  </svg>
+
+  <div class="gate-card">
+    <p class="gate-kicker">Natal de 2026 · de Guilhermo, para você</p>
+    <h1>Feliz Natal, <span class="script">Dayse</span></h1>
+    <p class="gate-phrase">Preparei uma pequena surpresa de Natal para você, Dayse.</p>
+    <button id="openBtn" class="btn-primary" type="button">
+      <svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>
+      <span id="openBtnLabel">Abrir minha surpresa</span>
+    </button>
+    <p class="gate-note">Uma carta, doze presentes e uma árvore cheia de luzes te esperam.</p>
+  </div>
+
+  <svg class="gate-scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="680" cy="52" r="30" fill="#F4D892" opacity=".9"/>
+    <circle cx="668" cy="46" r="26" fill="#15262A"/>
+    <path d="M0 210 Q200 150 420 195 T800 185 V300 H0Z" fill="#FBEAEC"/>
+    <path d="M0 248 Q260 205 520 242 T800 238 V300 H0Z" fill="#FFF6EC"/>
+    <g fill="#1E4034">
+      <path d="M70 240 L118 150 L166 240Z"/><path d="M88 205 L118 150 L148 205Z"/>
+      <path d="M600 245 L648 158 L696 245Z"/><path d="M618 212 L648 158 L678 212Z"/>
+      <path d="M150 252 L182 195 L214 252Z"/>
+    </g>
+    <g>
+      <rect x="330" y="180" width="150" height="92" rx="6" fill="#6E1621"/>
+      <path d="M318 184 L405 128 L492 184Z" fill="#FFF6EC"/>
+      <rect x="392" y="140" width="18" height="34" fill="#35232A"/>
+      <rect x="352" y="202" width="34" height="30" rx="3" fill="#F4D892" class="cabin-window"/>
+      <rect x="424" y="202" width="34" height="30" rx="3" fill="#F4D892" class="cabin-window"/>
+      <rect x="393" y="226" width="26" height="46" rx="3" fill="#35232A"/>
+      <circle cx="612" cy="232" r="4" fill="#D6A243"/><circle cx="632" cy="238" r="4" fill="#A3212F"/>
+      <circle cx="160" cy="240" r="4" fill="#A3212F"/>
+    </g>
+  </svg>
+</header>
+
+<main id="main" class="main" aria-label="O presente de Natal da Dayse">
+
+  <!-- 2 · CARTA -->
+  <section id="carta" class="section carta" aria-labelledby="cartaTitle">
+    <div class="wrap">
+      <h2 id="cartaTitle" tabindex="-1">Uma carta para a advogada</h2>
+      <p class="section-note">Há um envelope esperando por você. Toque no selo para abrir.</p>
+
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope">
+          <span class="env-back" aria-hidden="true"></span>
+          <span class="env-letter" aria-hidden="true"><span class="env-letter-lines"></span></span>
+          <span class="env-front" aria-hidden="true"></span>
+          <span class="env-flap" aria-hidden="true"></span>
+          <button id="envelopeBtn" class="seal-btn" type="button" aria-expanded="false" aria-controls="letterWrap" aria-label="Abrir o envelope e ler a carta">
+            <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>
+          </button>
+          <span class="env-cap" id="envCap" aria-hidden="true">Para a Dayse</span>
+        </div>
+      </div>
+
+      <div id="letterWrap" class="letter-wrap" hidden>
+        <article class="letter" aria-label="Carta de Natal de Guilhermo para Dayse">
+          <div id="letterBody"></div>
+          <button id="letterCloseBtn" class="btn-ghost" type="button">Guardar a carta</button>
+        </article>
+      </div>
+      <noscript><p class="noscript-note">Ative o JavaScript para abrir o envelope e os presentes.</p></noscript>
+    </div>
+  </section>
+
+  <!-- 3 · PRESENTES -->
+  <section id="presentes" class="section presentes" aria-labelledby="presTitle">
+    <svg class="section-lights" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-10 4 Q200 52 400 18 T810 2" fill="none" stroke="#D6A243" stroke-width="2"/>
+      <g class="bulbs">
+        <circle cx="90" cy="16" r="5" style="--i:0"/><circle cx="210" cy="28" r="5" style="--i:1"/>
+        <circle cx="330" cy="28" r="5" style="--i:2"/><circle cx="450" cy="20" r="5" style="--i:3"/>
+        <circle cx="570" cy="14" r="5" style="--i:4"/><circle cx="690" cy="8" r="5" style="--i:5"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <h2 id="presTitle">Doze presentes, doze pedacinhos de nós</h2>
+      <p class="section-note light">Toque em cada caixa para abrir. Todos guardam um pedaço do nosso ano.</p>
+      <p id="giftProgress" class="progress" role="status">0 de 12 presentes abertos</p>
+      <div id="giftGrid" class="gift-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4 · ÁRVORE -->
+  <section id="arvore" class="section arvore" aria-labelledby="treeTitle">
+    <div class="wrap">
+      <h2 id="treeTitle">Uma árvore só nossa</h2>
+      <p class="section-note light">Cada enfeite guarda uma palavrinha. Toque nos apagados e veja a árvore acender.</p>
+      <p id="ornProgress" class="progress light" role="status">0 de 12 enfeites acesos</p>
+
+      <div class="tree-stage" id="treeStage">
+        <svg id="treeSvg" viewBox="0 0 400 620" role="img" aria-label="Ilustração de uma árvore de Natal decorada">
+          <ellipse cx="200" cy="585" rx="170" ry="30" fill="#FFF6EC"/>
+          <rect x="188" y="500" width="24" height="62" rx="6" fill="#5A3A28"/>
+          <path d="M200 96 L292 250 Q200 286 108 250Z" fill="#1E4034"/>
+          <path d="M200 210 L312 368 Q200 406 88 368Z" fill="#26503F"/>
+          <path d="M200 330 L330 492 Q200 534 70 492Z" fill="#1E4034"/>
+          <path d="M200 96 L252 196 Q200 214 148 196Z" fill="#FFF6EC" opacity=".85"/>
+          <path d="M200 210 L268 318 Q200 338 132 318Z" fill="#FFF6EC" opacity=".7"/>
+          <path d="M200 330 L282 446 Q200 466 118 446Z" fill="#FFF6EC" opacity=".55"/>
+          <g id="treeStar" class="tree-star">
+            <path d="M200 8 L210 32 L236 33 L216 49 L223 74 L200 60 L177 74 L184 49 L164 33 L190 32Z" fill="#D6A243"/>
+          </g>
+          <g class="tree-garland">
+            <path d="M128 268 Q200 300 272 268" fill="none" stroke="#F4D892" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+            <path d="M96 392 Q200 434 304 392" fill="none" stroke="#F4D892" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+          </g>
+          <g class="bulbs">
+            <circle cx="160" cy="280" r="5" style="--i:0"/><circle cx="215" cy="290" r="5" style="--i:1"/>
+            <circle cx="140" cy="405" r="5" style="--i:2"/><circle cx="205" cy="420" r="5" style="--i:3"/>
+            <circle cx="265" cy="405" r="5" style="--i:4"/><circle cx="200" cy="150" r="5" style="--i:5"/>
+          </g>
+        </svg>
+        <div id="ornamentsBox" class="ornaments-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · ENCERRAMENTO -->
+  <section id="final" class="section final" aria-labelledby="finalTitle">
+    <div class="wrap final-wrap">
+      <svg class="final-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"></use></svg>
+      <h2 id="finalTitle">Feliz Natal, meu amor!</h2>
+      <p id="finalText" class="final-text"></p>
+      <p class="final-sign">Com amor, <span class="script" id="finalSign">Guilhermo</span></p>
+      <div class="final-actions">
+        <button id="cardBtn" class="btn-primary" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>
+          Baixar meu cartão
+        </button>
+        <a id="againBtn" class="btn-ghost dark" href="#gate">Reviver a noite</a>
+      </div>
+      <p class="final-foot">Feito à mão, com neve, luzes e amor. Guilhermo · Natal de 2026</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="msgDialog" class="msg-dialog" aria-labelledby="dlgTitle">
+  <button id="dlgClose" class="dlg-close" type="button" aria-label="Fechar" formmethod="dialog">
+    <svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg>
+  </button>
+  <svg class="dlg-icon" aria-hidden="true"><use id="dlgIconUse" href="#ic-heart"></use></svg>
+  <p id="dlgRef" class="dlg-ref"></p>
+  <h3 id="dlgTitle"></h3>
+  <p id="dlgText"></p>
+  <form method="dialog"><button class="btn-primary small" type="submit">Fechar com carinho</button></form>
+</dialog>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/natal.js" defer></script>
+</body>
+</html>
